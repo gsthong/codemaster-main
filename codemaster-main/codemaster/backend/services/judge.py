@@ -43,11 +43,7 @@ def _docker_available() -> bool:
 def _to_docker_path(path: str) -> str:
     """Convert Windows path to Docker path format if necessary."""
     from pathlib import Path
-    p = Path(path).absolute().as_posix()
-    if os.name == 'nt' and len(p) >= 2 and p[1] == ':':
-        # Convert C:/foo/bar to /c/foo/bar
-        p = f"/{p[0].lower()}{p[2:]}"
-    return p
+    return Path(path).absolute().as_posix()
 
 
 async def _run_cmd(cmd: list, stdin: str, timeout: float) -> Tuple[int, str, str]:

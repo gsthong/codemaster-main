@@ -11,9 +11,9 @@ Stop-Process -Name "node" -ErrorAction SilentlyContinue
 Write-Host "--- Khởi động CodeMaster ---" -ForegroundColor Cyan
 
 # Start Backend in a new window
-Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd d:\codemaster_unified\codemaster; `$env:GROQ_API_KEY='$GROQ_KEY'; `$env:GEMINI_API_KEY='$GEMINI_KEY'; uvicorn main:app --reload --port 8000"
+Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd '$PSScriptRoot'; `$env:GROQ_API_KEY='$GROQ_KEY'; `$env:GEMINI_API_KEY='$GEMINI_KEY'; uvicorn main:app --reload --port 8000"
 
 # Start Frontend in a new window
-Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd d:\codemaster_unified\codemaster\frontend; npm run dev"
+Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd '$PSScriptRoot\frontend'; npm run dev"
 
 Write-Host "Đã bắt đầu Backend (Port 8000) và Frontend (Port 3000) trong cửa sổ mới." -ForegroundColor Green
